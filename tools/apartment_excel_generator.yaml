@@ -1,0 +1,107 @@
+identity:
+  name: apartment_excel_generator
+  author: hieplh4
+  label:
+    en_US: Apartment TTC NVN Excel Generator
+    zh_Hans: 公寓TTC NVN Excel生成器
+    vi_VN: Tạo File Excel Phương án TTC (NVN)
+description:
+  human:
+    en_US: Generate Excel files in TTC (NVN) format from apartment data with required user inputs for date, unit code, and area.
+    zh_Hans: 从公寓数据生成TTC (NVN)格式的Excel文件，需要用户输入日期、单元代码和面积。
+    vi_VN: Tạo file Excel định dạng TTC (NVN) từ dữ liệu căn hộ với yêu cầu người dùng nhập ngày lập, mã sản phẩm và diện tích.
+  llm: |
+    A specialized tool that creates Excel files in the exact TTC (NVN) format matching the "Phương án TTC (NVN)" template.
+    This tool requires three mandatory user inputs: creation_date (date), unit_code (product code/apartment name), and area (square meters).
+    It generates a professional pricing consultation form with discount calculations, VAT, maintenance fees, and total payment amounts.
+    The output matches the original Vietnamese real estate template exactly.
+
+parameters:
+  - name: apartments_data
+    type: string
+    required: true
+    label:
+      en_US: Apartments Data (JSON)
+      zh_Hans: 公寓数据 (JSON)
+      vi_VN: Dữ Liệu Căn Hộ (JSON)
+    human_description:
+      en_US: JSON string containing apartment information with price and other details.
+      zh_Hans: 包含公寓信息和价格等详细信息的JSON字符串。
+      vi_VN: Chuỗi JSON chứa thông tin căn hộ với giá và các chi tiết khác.
+    llm_description: |
+      Provide apartment data as a JSON string. Main required field is 'price' for calculations.
+      Example: [{"name": "CT2A", "price": "3000000000", "base_price": 3000000000}]
+      The price will be used for discount calculations, VAT, and maintenance fee computations.
+    form: llm
+
+  - name: creation_date
+    type: string
+    required: true
+    label:
+      en_US: Creation Date
+      zh_Hans: 创建日期
+      vi_VN: Ngày Lập
+    human_description:
+      en_US: Date when the pricing consultation form is created (DD/MM/YYYY format).
+      zh_Hans: 创建价格咨询表的日期（DD/MM/YYYY格式）。
+      vi_VN: Ngày tạo phiếu tư vấn giá (định dạng DD/MM/YYYY).
+    llm_description: |
+      REQUIRED: The date when this pricing form is created. 
+      Format: DD/MM/YYYY (e.g., "06/08/2025")
+      This will appear in cell C4 of the Excel sheet.
+    form: llm
+
+  - name: unit_code
+    type: string
+    required: true
+    label:
+      en_US: Unit Code/Product Code
+      zh_Hans: 单元代码/产品代码
+      vi_VN: Mã Sản Phẩm/Tên Căn Hộ
+    human_description:
+      en_US: The apartment unit code or product identifier (e.g., "CT2A-01", "B-28-12").
+      zh_Hans: 公寓单元代码或产品标识符（例如"CT2A-01"、"B-28-12"）。
+      vi_VN: Mã căn hộ hoặc mã định danh sản phẩm (ví dụ: "CT2A-01", "B-28-12").
+    llm_description: |
+      REQUIRED: The specific apartment unit code or product identifier.
+      Examples: "CT2A-01", "B-28-12", "Tower-A-123"
+      This will appear in cell C5 of the Excel sheet.
+    form: llm
+
+  - name: area
+    type: number
+    required: true
+    label:
+      en_US: Net Floor Area (m²)
+      zh_Hans: 套内面积 (平方米)
+      vi_VN: Diện Tích Thông Thủy (m²)
+    human_description:
+      en_US: Net floor area of the apartment in square meters (e.g., 68.0, 75.5).
+      zh_Hans: 公寓套内面积，以平方米为单位（例如68.0、75.5）。
+      vi_VN: Diện tích thông thủy của căn hộ tính bằng mét vuông (ví dụ: 68.0, 75.5).
+    llm_description: |
+      REQUIRED: The net floor area of the apartment in square meters.
+      This is used for maintenance fee calculations (area × 15,000,000 VNĐ/m²).
+      Examples: 68.0, 75.5, 82.3
+      This will appear in cell C6 of the Excel sheet.
+    form: llm
+
+  - name: file_name
+    type: string
+    required: false
+    label:
+      en_US: Excel File Name
+      zh_Hans: Excel文件名
+      vi_VN: Tên File Excel
+    human_description:
+      en_US: Name for the generated Excel file (without extension). If not provided, a default name will be used.
+      zh_Hans: 生成的Excel文件名（不含扩展名）。如果未提供，将使用默认名称。
+      vi_VN: Tên cho file Excel được tạo (không có phần mở rộng). Nếu không cung cấp, sẽ sử dụng tên mặc định.
+    llm_description: |
+      Optional filename for the Excel file. Should be a valid filename without the .xlsx extension.
+      If not provided, will use a timestamp-based default name like "2025.08.06 - PTG - MRD - TTC.xlsx".
+    form: llm
+
+extra:
+  python:
+    source: tools/apartment_excel_generator.py

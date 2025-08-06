@@ -1,0 +1,15 @@
+identity:
+  author: hieplh4
+  name: apartment_manager
+  label:
+    en_US: Apartment Manager
+    zh_Hans: 公寓管理器
+    vi_VN: Quản Lý Căn Hộ
+  description:
+    en_US: Provider for apartment management tools that generate Excel reports from apartment data.
+    zh_Hans: 为从公寓数据生成Excel报告的公寓管理工具提供程序。
+    vi_VN: Nhà cung cấp cho các công cụ quản lý căn hộ tạo báo cáo Excel từ dữ liệu căn hộ.
+  icon: apartment.png
+
+# No credentials required for this tool as it only processes data locally
+credentials_for_provider: {}
